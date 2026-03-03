@@ -1,0 +1,48 @@
+# DbInstance Config From
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: e2e-test-postgres
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: postgres-admin-secret
+  namespace: e2e-test-postgres
+type: Opaque
+data:
+  user: ZGItb3BlcmF0b3I=
+  password: MTIzMTIzISE=
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-config
+  namespace: e2e-test-postgres
+data:
+  host: postgres-instance.databases.svc.cluster.local
+  port: "5432"
+---
+apiVersion: kinda.rocks/v1beta1
+kind: DbInstance
+metadata:
+  name: postgres
+spec:
+  engine: postgres
+  adminSecretRef:
+    Namespace: e2e-test-postgres
+    Name: postgres-admin-secret
+  monitoring:
+    enabled: false
+  generic:
+    hostFrom:
+      kind: ConfigMap
+      name: postgres-config
+      namespace: e2e-test-postgres
+      key: host
+    portFrom:
+      kind: ConfigMap
+      name: postgres-config
+      namespace: e2e-test-postgres
+      key: port

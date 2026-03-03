@@ -1,0 +1,19 @@
+{
+  "name": "db-operator-e2e-tests",
+  "version": "1.0.0",
+  "description": "e2e tests for the db-operator",
+  "main": "index.js",
+  "repository": "https://github.com/db-operator/db-operator-e2e-tests",
+  "author": "allanger",
+  "license": "MIT",
+  "dependencies": {
+    "@kubernetes/client-node": "^1.4.0",
+    "chai": "^6.2.2",
+    "js-yaml": "^4.1.1",
+    "mocha": "^11.7.5",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "mocha \"tests/**/*.test.js\""
+  }
+}
